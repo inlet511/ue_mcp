@@ -1,0 +1,14 @@
+[project]
+name = "unreal-mcp"
+version = "0.1.0"
+description = "Unreal MCP Server: A server for Unreal Engine 5 integration via the Model Context Protocol (MCP). Optimized for Cline compatibility."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  {name = "Tony Loehr", email = "turingxo@gmail.com"}
+]
+maintainers = [
+  {name = "Tony Loehr", email = "turingxo@gmail.com"}
+]
+dependencies = [
+]

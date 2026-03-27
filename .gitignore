@@ -74,3 +74,13 @@ Plugins/**/Intermediate/*
 # Cache files for the editor to use
 DerivedDataCache/*
 
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Plugin/module build outputs
+**/Binaries/
+**/Intermediate/
+
+# Python cache files
+**/__pycache__/
+*.py[cod]

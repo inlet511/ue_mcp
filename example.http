@@ -1,0 +1,396 @@
+@baseUrl = http://127.0.0.1:8000
+@contentType = application/json
+
+# Unreal HTTP 接口调用示例
+# 说明：
+# 1. 每个请求都对应一个 /tools/{toolName} 接口
+# 2. 请求体均为 JSON
+# 3. 以下参数仅为示例，请按你的项目实际情况修改
+
+###############################################################################
+# Editor Tools
+###############################################################################
+
+### 获取当前关卡中的 Actor 列表
+POST {{baseUrl}}/tools/get_actors_in_level
+Content-Type: {{contentType}}
+
+{
+  "name_pattern": "SM_",
+  "actor_class": "StaticMeshActor"
+}
+
+### 按名称查找 Actor
+POST {{baseUrl}}/tools/find_actors_by_name
+Content-Type: {{contentType}}
+
+{
+  "pattern": "Enemy"
+}
+
+### 生成 Actor
+POST {{baseUrl}}/tools/spawn_actor
+Content-Type: {{contentType}}
+
+{
+  "name": "SM_TestActor",
+  "actor_type": "StaticMeshActor",
+  "location": [0, 0, 100],
+  "rotation": [0, 0, 0]
+}
+
+### 删除 Actor
+POST {{baseUrl}}/tools/delete_actor
+Content-Type: {{contentType}}
+
+{
+  "name": "SM_TestActor"
+}
+
+### 设置 Actor Transform
+POST {{baseUrl}}/tools/set_actor_transform
+Content-Type: {{contentType}}
+
+{
+  "name": "SM_TestActor",
+  "location": [200, 0, 100],
+  "rotation": [0, 45, 0],
+  "scale": [1, 1, 1]
+}
+
+### 获取 Actor 属性
+POST {{baseUrl}}/tools/get_actor_properties
+Content-Type: {{contentType}}
+
+{
+  "name": "SM_TestActor"
+}
+
+### 设置 Actor 属性
+POST {{baseUrl}}/tools/set_actor_property
+Content-Type: {{contentType}}
+
+{
+  "name": "SM_TestActor",
+  "property_name": "Mobility",
+  "property_value": "Movable"
+}
+
+### 聚焦视口到指定 Actor
+POST {{baseUrl}}/tools/focus_viewport
+Content-Type: {{contentType}}
+
+{
+  "target": "SM_TestActor",
+  "distance": 800.0,
+  "orientation": [-20, 45, 0]
+}
+
+### 通过 Blueprint 生成 Actor
+POST {{baseUrl}}/tools/spawn_blueprint_actor
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "actor_name": "BP_TestActor_Instance",
+  "location": [300, 0, 100],
+  "rotation": [0, 0, 0]
+}
+
+### 导入资源
+POST {{baseUrl}}/tools/import_asset
+Content-Type: {{contentType}}
+
+{
+  "file_path": "C:/Models/Enemy.fbx",
+  "destination_path": "/Game/Characters/Enemies",
+  "import_type": "auto"
+}
+
+###############################################################################
+# Blueprint Tools
+###############################################################################
+
+### 创建 Blueprint
+POST {{baseUrl}}/tools/create_blueprint
+Content-Type: {{contentType}}
+
+{
+  "name": "BP_TestActor",
+  "parent_class": "Actor"
+}
+
+### 向 Blueprint 添加组件
+POST {{baseUrl}}/tools/add_component_to_blueprint
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "component_type": "StaticMeshComponent",
+  "component_name": "Mesh",
+  "location": [0, 0, 0],
+  "rotation": [0, 0, 0],
+  "scale": [1, 1, 1],
+  "component_properties": {
+    "Visible": true
+  }
+}
+
+### 设置静态网格组件属性
+POST {{baseUrl}}/tools/set_static_mesh_properties
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "component_name": "Mesh",
+  "static_mesh": "/Engine/BasicShapes/Cube.Cube"
+}
+
+### 设置 Blueprint 组件属性
+POST {{baseUrl}}/tools/set_component_property
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "component_name": "Mesh",
+  "property_name": "CanCharacterStepUpOn",
+  "property_value": "ECB_Yes"
+}
+
+### 设置物理属性
+POST {{baseUrl}}/tools/set_physics_properties
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "component_name": "Mesh",
+  "simulate_physics": true,
+  "gravity_enabled": true,
+  "mass": 10.0,
+  "linear_damping": 0.05,
+  "angular_damping": 0.1
+}
+
+### 设置骨骼网格属性
+POST {{baseUrl}}/tools/set_skeletal_mesh_properties
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestCharacter",
+  "component_name": "CharacterMesh",
+  "skeletal_mesh": "/Game/Characters/Hero/SK_Hero.SK_Hero",
+  "animation_mode": "Blueprint",
+  "anim_class": "/Game/Characters/Hero/ABP_Hero.ABP_Hero_C"
+}
+
+### 编译 Blueprint
+POST {{baseUrl}}/tools/compile_blueprint
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor"
+}
+
+### 设置 Blueprint 默认属性
+POST {{baseUrl}}/tools/set_blueprint_property
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "property_name": "ActorLabel",
+  "property_value": "DemoActor"
+}
+
+### 设置 Pawn 常用属性
+POST {{baseUrl}}/tools/set_pawn_properties
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestCharacter",
+  "auto_possess_player": "Player0",
+  "auto_possess_ai": "PlacedInWorldOrSpawned",
+  "use_controller_rotation_yaw": true,
+  "use_controller_rotation_pitch": false,
+  "use_controller_rotation_roll": false,
+  "can_be_damaged": true
+}
+
+###############################################################################
+# Node Tools
+###############################################################################
+
+### 添加事件节点
+POST {{baseUrl}}/tools/add_blueprint_event_node
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "event_name": "ReceiveBeginPlay",
+  "node_position": [0, 0]
+}
+
+### 添加输入事件节点
+POST {{baseUrl}}/tools/add_blueprint_input_action_node
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "action_name": "Jump",
+  "node_position": [0, 300]
+}
+
+### 添加函数调用节点
+POST {{baseUrl}}/tools/add_blueprint_function_node
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "target": "self",
+  "function_name": "K2_SetActorLocation",
+  "params": {
+    "NewLocation": [500, 0, 100],
+    "Sweep": false,
+    "Teleport": true
+  },
+  "node_position": [400, 0]
+}
+
+### 连接两个 Blueprint 节点
+POST {{baseUrl}}/tools/connect_blueprint_nodes
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "source_node_id": "NODE_SOURCE_ID",
+  "source_pin": "Then",
+  "target_node_id": "NODE_TARGET_ID",
+  "target_pin": "execute"
+}
+
+### 添加 Blueprint 变量
+POST {{baseUrl}}/tools/add_blueprint_variable
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "variable_name": "MoveSpeed",
+  "variable_type": "Float",
+  "is_exposed": true
+}
+
+### 添加当前 Blueprint 组件引用节点
+POST {{baseUrl}}/tools/add_blueprint_get_self_component_reference
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "component_name": "Mesh",
+  "node_position": [200, 200]
+}
+
+### 添加 Self 引用节点
+POST {{baseUrl}}/tools/add_blueprint_self_reference
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "node_position": [200, 400]
+}
+
+### 查找 Blueprint 节点
+POST {{baseUrl}}/tools/find_blueprint_nodes
+Content-Type: {{contentType}}
+
+{
+  "blueprint_name": "BP_TestActor",
+  "node_type": "Event",
+  "event_type": "BeginPlay"
+}
+
+###############################################################################
+# UMG Tools
+###############################################################################
+
+### 创建 Widget Blueprint
+POST {{baseUrl}}/tools/create_umg_widget_blueprint
+Content-Type: {{contentType}}
+
+{
+  "widget_name": "WBP_TestPanel",
+  "parent_class": "UserWidget",
+  "path": "/Game/UI"
+}
+
+### 添加文本组件
+POST {{baseUrl}}/tools/add_text_block_to_widget
+Content-Type: {{contentType}}
+
+{
+  "widget_name": "WBP_TestPanel",
+  "text_block_name": "TitleText",
+  "text": "Hello Unreal",
+  "position": [40, 30],
+  "size": [300, 60],
+  "font_size": 24,
+  "color": [1.0, 1.0, 1.0, 1.0]
+}
+
+### 添加按钮组件
+POST {{baseUrl}}/tools/add_button_to_widget
+Content-Type: {{contentType}}
+
+{
+  "widget_name": "WBP_TestPanel",
+  "button_name": "StartButton",
+  "text": "Start",
+  "position": [40, 120],
+  "size": [220, 56],
+  "font_size": 18,
+  "color": [1.0, 1.0, 1.0, 1.0],
+  "background_color": [0.1, 0.2, 0.6, 1.0]
+}
+
+### 绑定 Widget 事件
+POST {{baseUrl}}/tools/bind_widget_event
+Content-Type: {{contentType}}
+
+{
+  "widget_name": "WBP_TestPanel",
+  "widget_component_name": "StartButton",
+  "event_name": "OnClicked",
+  "function_name": "HandleStartClicked"
+}
+
+### 将 Widget 添加到视口
+POST {{baseUrl}}/tools/add_widget_to_viewport
+Content-Type: {{contentType}}
+
+{
+  "widget_name": "WBP_TestPanel",
+  "z_order": 10
+}
+
+### 设置文本绑定
+POST {{baseUrl}}/tools/set_text_block_binding
+Content-Type: {{contentType}}
+
+{
+  "widget_name": "WBP_TestPanel",
+  "text_block_name": "TitleText",
+  "binding_property": "PlayerName",
+  "binding_type": "Text"
+}
+
+###############################################################################
+# Project Tools
+###############################################################################
+
+### 创建输入映射
+POST {{baseUrl}}/tools/create_input_mapping
+Content-Type: {{contentType}}
+
+{
+  "action_name": "Jump",
+  "key": "SpaceBar",
+  "input_type": "Action"
+}
